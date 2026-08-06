@@ -8,9 +8,39 @@
 import Foundation
 
 protocol TrackingViewModelProtocol {
-	
+	var order: Order? { get set }
+	var driverRoute: DriverRoute? { get }
+	var viewState: ViewState { get set }
+	func loadData() async throws -> Void
 }
 
+@Observable
 class TrackingViewModel: TrackingViewModelProtocol {
+	var order: Order?
+	var driverRoute: DriverRoute?
+	var viewState: ViewState = .fetching
+	let repository: TrackingOrderRepositoryProtocol?
 	
+	init(repository: TrackingOrderRepositoryProtocol) {
+		self.repository = repository
+	}
+	
+	func loadData() async throws -> Void {
+		do {
+			self.viewState = .fetching
+			let result = try await repository?.loadData()
+			switch result {
+				case .success((let order, let driverRoute)):
+					self.order = order
+					self.driverRoute = driverRoute
+					self.viewState = .success
+				case .failure(let error):
+					self.viewState = .error(underlyingError: TrackingError.dataNotFound)
+				case .none:
+					self.viewState = .error(underlyingError: TrackingError.dataNotFound)
+			}
+		} catch {
+			self.viewState = .error(underlyingError: TrackingError.dataNotFound)
+		}
+	}
 }

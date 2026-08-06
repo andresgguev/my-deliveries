@@ -16,31 +16,38 @@ enum ProfileRoute: Hashable {
 }
 
 struct ProfileView: View {
+	// MARK: Enviroment
+	@Environment(UserData.self) private var userData
+	
 	// MARK: Variables
 	@State private var navigationPath = NavigationPath()
+	@State var viewModel: ProfileViewModel
+	
+	init(viewModel: ProfileViewModel) {
+		self.viewModel = viewModel
+	}
 	
 	var body: some View {
 		NavigationStack(path: $navigationPath) {
 			ScrollView {
 				VStack(spacing: 24) {
-					
-					// User Avatar & Info Header
+					// MARK: User avatar
 					VStack(spacing: 12) {
 						Circle()
 							.fill(Color(red: 250/255, green: 232/255, blue: 224/255))
 							.frame(width: 80, height: 80)
 							.overlay(
-								Text("JG")
+								Text(userData.user?.name?.getInitialsOfTheName() ?? "")
 									.font(.system(size: 26, weight: .semibold))
 									.foregroundColor(Color(red: 40/255, green: 40/255, blue: 40/255))
 							)
 						
 						VStack(spacing: 4) {
-							Text("Juan Andrés Granados Guevara")
+							Text(userData.user?.name ?? "")
 								.font(.system(size: 20, weight: .bold))
 								.foregroundColor(Color(red: 20/255, green: 24/255, blue: 40/255))
 							
-							Text("andresgguev@hotmail.com")
+							Text(userData.user?.email ?? "")
 								.font(.system(size: 14))
 								.foregroundColor(.gray)
 						}
@@ -50,36 +57,36 @@ struct ProfileView: View {
 					// Menu Options List
 					VStack(spacing: 0) {
 						ProfileMenuRow(
-							icon: "doc.plaintext",
-							title: "Historial de pedidos",
+							icon: AppConstant.orderHistoryIcon,
+							title: AppConstant.orderHistoryString,
 							value: ProfileRoute.orderHistory
 						)
 						Divider().padding(.leading, 44)
 						
 						ProfileMenuRow(
-							icon: "mappin.and.ellipse",
-							title: "Lista de direcciones",
+							icon: AppConstant.addressIcon,
+							title: AppConstant.addressString,
 							value: ProfileRoute.addressList
 						)
 						Divider().padding(.leading, 44)
 						
 						ProfileMenuRow(
-							icon: "creditcard",
-							title: "Métodos de pago",
+							icon: AppConstant.paymentMethodIcon,
+							title: AppConstant.paymentMethodsString,
 							value: ProfileRoute.paymentMethods
 						)
 						Divider().padding(.leading, 44)
 						
 						ProfileMenuRow(
-							icon: "gearshape",
-							title: "Configuraciones",
+							icon: AppConstant.settingsIcon,
+							title: AppConstant.settingsString,
 							value: ProfileRoute.settings
 						)
 						Divider().padding(.leading, 44)
 						
 						ProfileMenuRow(
-							icon: "questionmark.circle",
-							title: "Preguntas frecuentes",
+							icon: AppConstant.faqIcon,
+							title: AppConstant.faqString,
 							value: ProfileRoute.faq
 						)
 					}
@@ -87,11 +94,17 @@ struct ProfileView: View {
 					
 					Spacer(minLength: 40)
 					
-					// Log out Action
+					// MARK: Logout button
 					Button(action: {
-						// Handle logout action
+						Task {
+							do {
+								if try await viewModel.logout() {
+									userData.cleanUserSession()
+								}
+							}
+						}
 					}) {
-						Text("Cerrar sesión")
+						Text(AppConstant.logoutString)
 							.font(.system(size: 16, weight: .medium))
 							.foregroundColor(.red)
 					}

@@ -94,7 +94,7 @@ struct ProductCellView: View {
 					Button {
 						addToCart()
 					} label: {
-						Text(AppConstant.addButtonString)
+						Text(AppConstant.addButtonTitle)
 							.font(AppConstant.buttonFontBold)
 							.foregroundColor(.white)
 							.frame(maxWidth: .infinity)

@@ -33,7 +33,7 @@ struct CheckoutCellView: View {
 						modelContext.delete(product)
 					}
 				}) {
-					Text(AppConstant.minusButtonString)
+					Text(AppConstant.minusButtonTitle)
 						.font(AppConstant.buttonFontMedium)
 						.foregroundColor(.black)
 						.frame(width: 32, height: 32)
@@ -48,7 +48,7 @@ struct CheckoutCellView: View {
 				Button(action: {
 					product.quantity += 1
 				}) {
-					Text(AppConstant.plusButtonString)
+					Text(AppConstant.plusButtonTitle)
 						.font(AppConstant.buttonFontMedium)
 						.foregroundColor(.orange)
 						.frame(width: 32, height: 32)

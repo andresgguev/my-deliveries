@@ -57,7 +57,7 @@ struct ProductListingView: View {
 						}
 					} label: {
 						HStack {
-							Text(AppConstant.retryButtonString)
+							Text(AppConstant.retryButtonTitle)
 							Image(systemName: AppConstant.retryIcon)
 						}
 					}

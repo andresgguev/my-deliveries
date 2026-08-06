@@ -9,38 +9,62 @@ import SwiftUI
 import MapKit
 
 struct TrackingView: View {
+	// MARK: Variables and Environment
+	@Environment(UserData.self) private var userData
+	@State private var viewModel: TrackingViewModelProtocol
 	
-	// MARK: Constants
-	private struct Constants {
-		static let backgroundColor = Color(red: 248/255, green: 249/255, blue: 251/255)
+	init(viewModel: TrackingViewModelProtocol) {
+		self.viewModel = viewModel
 	}
 	
+	// MARK: Body
 	var body: some View {
 		VStack(spacing: 16) {
 			// MARK: Title
 			Text(AppConstant.ordersTrackingStatusViewString)
 				.font(AppConstant.titleFont)
 			
-			// MARK: Order Status
-			OrderStatusView(orderNumber: "#ABC-000000000", currentStatus: .outForDelivery)
-			
-			// MARK: Map
-			DeliveryMapTrackingView(
-				origin: CLLocationCoordinate2D(
-					latitude: 19.4326,
-					longitude: -99.1332),
-				destination: CLLocationCoordinate2D(
-					latitude: 19.4200,
-					longitude: -99.1500),
-				driverLocation: CLLocationCoordinate2D(
-					latitude: 19.4326,
-					longitude: -99.1332)
-			)
+			// MARK: ViewState
+			switch viewModel.viewState {
+				case .fetching:
+					ProgressView()
+				case .success:
+					// MARK: Order Status
+					if let order = viewModel.order {
+						OrderStatusView(order: order)
+						
+						// MARK: Map
+						DeliveryMapTrackingView(
+							origin: CLLocationCoordinate2D(
+								latitude: order.storeLocation.latitude,
+								longitude: order.storeLocation.longitude
+							),
+							destination: CLLocationCoordinate2D(
+								latitude: order.destinationLocation.latitude,
+								longitude: order.destinationLocation.longitude),
+							driverLocation: CLLocationCoordinate2D(
+								latitude: order.storeLocation.latitude,
+								longitude: order.storeLocation.longitude)
+						)
+					} else {
+						Text(AppConstant.emptyOrderTrackingView)
+					}
+				case .error:
+					EmptyView()
+			}
+		}
+		// MARK: Task
+		.task {
+			do {
+				try await viewModel.loadData()
+			} catch {
+				viewModel.viewState = .error
+			}
 		}
 		.padding()
 	}
 }
 
 #Preview {
-	TrackingView()
+	TrackingView(viewModel: TrackingViewModel())
 }

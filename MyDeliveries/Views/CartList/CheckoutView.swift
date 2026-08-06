@@ -78,7 +78,7 @@ struct CheckoutView: View {
 			Button(action: {
 				// TODO
 			}) {
-				Text(AppConstant.paymentButtonString)
+				Text(AppConstant.paymentButtonTitle)
 					.font(Constants.buttonFont)
 					.foregroundColor(.white)
 					.frame(maxWidth: .infinity)

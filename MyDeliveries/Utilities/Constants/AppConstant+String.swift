@@ -23,12 +23,15 @@ struct AppConstant {
 	// MARK: Views sections
 	static let orderTrackingSubtitleStrig: String = "Orden"
 	static let orderTrackingDelivery: String = "Entrega"
+	// MARK: Navigation titles
+	static let addressListNavigationTitleString: String = "Lista de direcciones"
 	// MARK: EmptyViews
 	static let emptyCartView: String = "Carrito vacío"
 	static let emptyFavoritesView: String = "Sin favoritos"
 	static let emptyOrdersView: String = "Sin pedidos"
 	static let emptySettingsView: String = "Sin configuraciones"
 	static let emptyProductListingView: String = "La lista de productos está vacía"
+	static let emptyOrderTrackingView: String = "Por el momento no tienes una orden activa."
 	//MARK: Form fields
 	static let emailString: String = "Correo electrónico"
 	static let passwordString: String = "Contraseña"
@@ -38,11 +41,12 @@ struct AppConstant {
 	static let phoneString: String = "Teléfono"
 	static let addressString: String = "Dirección"
 	// MARK: Button titles
-	static let minusButtonString: String = "-"
-	static let plusButtonString: String = "+"
-	static let addButtonString: String = "Agregar"
-	static let retryButtonString: String = "Reintentar"
-	static let paymentButtonString: String = "Pagar orden"
+	static let minusButtonTitle: String = "-"
+	static let plusButtonTitle: String = "+"
+	static let addButtonTitle: String = "Agregar"
+	static let retryButtonTitle: String = "Reintentar"
+	static let paymentButtonTitle: String = "Pagar orden"
+	static let addNewAddressButtonTitle: String = "Agregar nueva dirección"
 	// MARK: Map markers
 	static let mapMarkerDestination: String = "Destino"
 	static let mapMarkerStoreString: String = "Negocio"
@@ -51,7 +55,7 @@ struct AppConstant {
 	static let addressListString: String = "Lista de direcciones"
 	static let paymentMethodsString: String = "Métodos de pago"
 	static let settingsString: String = "Configuraciones"
-	static let questionsAndAnswersString: String = "Preguntas frecuentes"
+	static let faqString: String = "Preguntas frecuentes"
 	static let logoutString: String = "Cerrar sesión"
 	// MARK: Utilities
 	static let emptyString: String = ""

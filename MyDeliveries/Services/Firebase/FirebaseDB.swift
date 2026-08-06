@@ -10,9 +10,10 @@ import Firebase
 import FirebaseFirestore
 
 protocol FirebaseDBProtocol {
-	func save(data: [String: Any]) async throws
-	func delete() async throws
+	func save(data: [String: Any]) async throws -> String
 	func get<T: Codable & Sendable>(type: T.Type) async throws -> [T]
+	func update(data: [String: Any], documentId: String) async throws -> Bool
+	func delete() async throws -> Bool
 }
 
 enum FirebaseDBCollection: String {
@@ -32,10 +33,11 @@ class FirebaseDB: FirebaseDBProtocol {
 		self.collection = collection
 	}
 	
-	func save(data: [String: Any]) async throws {
+	func save(data: [String: Any]) async throws -> String {
 		do {
 			let ref = try await db.collection(collection.rawValue).addDocument(data: data)
 			print("Document added with ID: \(ref.documentID)")
+			return ref.documentID
 		} catch {
 			throw error
 		}
@@ -52,8 +54,18 @@ class FirebaseDB: FirebaseDBProtocol {
 		}
 	}
 	
-	func delete() async throws {
-		
+	func update(data: [String: Any], documentId: String) async throws -> Bool {
+		let docRef = db.collection(collection.rawValue).document(documentId)
+		do {
+			try await docRef.updateData(data)
+			return true
+		} catch {
+			throw error
+		}
+	}
+	
+	func delete() async throws -> Bool {
+		return true
 	}
 	
 	/// Fetch a single document by ID and decode it into `T`.

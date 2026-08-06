@@ -8,9 +8,8 @@
 import SwiftUI
 
 struct OrderStatusView: View {
-	// MARK: Variables
-	let orderNumber: String
-	@State private var currentStatus: OrderStatus = .outForDelivery
+	// MARK: Variables and Environment
+	@State var order: Order
 	
 	private struct Constants {
 		static let activeColor = Color.orange
@@ -20,27 +19,22 @@ struct OrderStatusView: View {
 		static let backgroundColor = Color(red: 248/255, green: 249/255, blue: 251/255)
 	}
 	
-	init(orderNumber: String,
-			 currentStatus: OrderStatus) {
-		self.orderNumber = orderNumber
-		self.currentStatus = currentStatus
-	}
-	
+	// MARK: Body
 	var body: some View {
 		VStack(alignment: .leading, spacing: 20) {
 			// MARK: Order tracking status
 			VStack(alignment: .leading, spacing: 16) {
-				Text("\(AppConstant.orderTrackingSubtitleStrig) \(orderNumber)")
+				Text("\(AppConstant.orderTrackingSubtitleStrig) \(order.orderNumber)")
 					.font(AppConstant.subtitleFont)
 					.foregroundColor(Constants.subtitleTextColor)
 					.padding(.bottom, 8)
 				
-				// Timeline dinámico
+				// MARK: Timeline
 				VStack(alignment: .leading, spacing: 0) {
 					ForEach(OrderStatus.allCases) { status in
 						TimelineRowView(
 							status: status,
-							currentStatus: currentStatus,
+							currentStatus: order.orderStatus,
 							isLast: status == OrderStatus.allCases.last,
 							activeColor: Constants.activeColor,
 							inactiveColor: Constants.inactiveColor,
@@ -59,57 +53,10 @@ struct OrderStatusView: View {
 	}
 }
 
-// MARK: - Timeline Row Subview
-struct TimelineRowView: View {
-	let status: OrderStatus
-	let currentStatus: OrderStatus
-	let isLast: Bool
-	
-	let activeColor: Color
-	let inactiveColor: Color
-	let primaryTextColor: Color
-	let subtitleTextColor: Color
-	
-	private var isCompleted: Bool {
-		status.rawValue <= currentStatus.rawValue
-	}
-	
-	private var isCurrent: Bool {
-		status == currentStatus
-	}
-	
-	var body: some View {
-		HStack(alignment: .top, spacing: 16) {
-			VStack(spacing: 0) {
-				Circle()
-					.fill(isCompleted ? activeColor : inactiveColor)
-					.frame(width: isCurrent ? 12 : 10, height: isCurrent ? 12 : 10)
-					.frame(width: 14, height: 14)
-				
-				if !isLast {
-					Rectangle()
-						.fill(status.rawValue < currentStatus.rawValue ? activeColor : inactiveColor)
-						.frame(width: 2, height: 32)
-				}
-			}
-			
-			Text(status.title)
-				.font(.system(size: 15, weight: isCurrent ? .bold : .regular))
-				.foregroundColor(
-					isCurrent ? activeColor : (isCompleted ? primaryTextColor : subtitleTextColor)
-				)
-				.offset(y: -2)
-			
-			Spacer()
-		}
-	}
-}
-
 #Preview {
 	ZStack {
-		OrderStatusView(orderNumber: "#ABC-000000000", currentStatus: .confirmed)
-		OrderStatusView(orderNumber: "#ABC-000000000", currentStatus: .preparing)
-		OrderStatusView(orderNumber: "#ABC-000000000", currentStatus: .outForDelivery)
-		OrderStatusView(orderNumber: "#ABC-000000000", currentStatus: .delivered)
+		let order = Order(id: "000000",
+											orderNumber: "#ABC-000000000",
+											orderStatus: .preparing)
 	}
 }

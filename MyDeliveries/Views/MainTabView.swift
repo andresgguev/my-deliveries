@@ -1,11 +1,15 @@
 import SwiftUI
 
 struct MainTabView: View {
+	// MARK: Variables and Environment
 	@Environment(UserData.self) var userData
 	@State private var selectedTab: Int = 0
 	
+	// MARK: Body
 	var body: some View {
+		// MARK: TabView
 		TabView {
+			// MARK: Product Listing
 			ProductListingView(viewModel: ProductListingViewModel())
 				.tabItem {
 					Label(AppConstant.homeTab,
@@ -13,6 +17,7 @@ struct MainTabView: View {
 				}
 				.tag(0)
 			
+			// MARK: Tracking order
 			TrackingView()
 				.tabItem {
 					Label(AppConstant.trackOrderTab,
@@ -20,6 +25,7 @@ struct MainTabView: View {
 				}
 				.tag(1)
 			
+			// MARK: Checkout
 			CheckoutView(viewModel: CheckoutViewModel())
 				.tabItem {
 					Label(AppConstant.paymentTab,
@@ -27,8 +33,10 @@ struct MainTabView: View {
 				}
 				.tag(2)
 			
+			// MARK: Profiles and Settings
 			ProfileView(
-			)
+				viewModel: ProfileViewModel(
+					userServiceManager: UserServiceManager()))
 			.tabItem {
 				Label(AppConstant.profileTab,
 							systemImage: AppConstant.userIcon)

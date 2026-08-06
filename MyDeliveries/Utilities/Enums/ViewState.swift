@@ -8,5 +8,5 @@
 enum ViewState {
 	case fetching
 	case success
-	case error
+	case error(underlyingError: Error)
 }

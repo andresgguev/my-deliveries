@@ -30,6 +30,7 @@ struct DeliveryMapTrackingView: View {
 		self.driverLocation = driverLocation
 	}
 	
+	// MARK: Body
 	var body: some View {
 		ZStack {
 			// MARK: Map

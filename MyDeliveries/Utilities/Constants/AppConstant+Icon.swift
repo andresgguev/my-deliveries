@@ -22,7 +22,7 @@ extension AppConstant {
 	static let addressIcon = "mappin.and.ellipse"
 	static let paymentMethodIcon = "creditcard"
 	static let settingsIcon =	"gearshape"
-	static let helpIcon = "questionmark.circle"
+	static let faqIcon = "questionmark.circle"
 	// MARK: Utilities
 	static let trashIcon = "trash.fill"
 	static let retryIcon = "arrow.trianglehead.counterclockwise.rotate.90"
